@@ -1,0 +1,58 @@
+/* Cℓum.exe — Energy Orb cursor */
+@media (hover: hover) and (pointer: fine) {
+  html.clum-orb-active,
+  html.clum-orb-active body,
+  html.clum-orb-active body * { cursor: none !important; }
+
+  #clum-energy-orb {
+    position: fixed; left: 0; top: 0; width: 20px; height: 20px;
+    z-index: 2147483000; pointer-events: none; opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+    transition: opacity .16s ease, transform .18s ease;
+    will-change: left, top, transform;
+  }
+  #clum-energy-orb.is-visible { opacity: 1; }
+  #clum-energy-orb .orb-core {
+    position: absolute; inset: 5px; border-radius: 50%;
+    background: #eaffff;
+    box-shadow: 0 0 5px 2px #cfffff, 0 0 13px 6px rgba(0,238,255,.9), 0 0 26px 10px rgba(0,180,255,.48);
+  }
+  #clum-energy-orb .orb-aura {
+    position: absolute; inset: 0; border: 1px solid rgba(95,247,255,.85);
+    border-radius: 50%; box-shadow: 0 0 13px rgba(0,229,255,.75), inset 0 0 8px rgba(0,229,255,.45);
+    animation: clum-orb-breathe 1.8s ease-in-out infinite;
+  }
+  #clum-energy-orb.is-hovering { transform: translate(-50%, -50%) scale(1.7); }
+  #clum-energy-orb.is-hovering .orb-aura {
+    border-color: #d7ffff; box-shadow: 0 0 20px rgba(0,238,255,.98), inset 0 0 12px rgba(0,229,255,.7);
+  }
+  .clum-orb-trail {
+    position: fixed; z-index: 2147482998; pointer-events: none; border-radius: 50%;
+    background: radial-gradient(circle, #f1ffff 0%, #54f5ff 34%, rgba(0,180,255,.35) 70%, transparent 100%);
+    box-shadow: 0 0 10px rgba(0,225,255,.75); transform: translate(-50%,-50%);
+    animation: clum-orb-trail .48s ease-out forwards;
+  }
+  .clum-orb-wave {
+    position: fixed; z-index: 2147482999; width: 14px; height: 14px;
+    border: 1px solid rgba(125,250,255,.98); border-radius: 50%; pointer-events: none;
+    transform: translate(-50%,-50%) scale(.25);
+    box-shadow: 0 0 12px rgba(0,225,255,.8), inset 0 0 8px rgba(0,225,255,.35);
+    animation: clum-orb-wave .58s cubic-bezier(.15,.7,.25,1) forwards;
+  }
+  @keyframes clum-orb-breathe {
+    0%,100% { transform: scale(.88); opacity: .7; }
+    50% { transform: scale(1.12); opacity: 1; }
+  }
+  @keyframes clum-orb-trail {
+    0% { opacity: .82; transform: translate(-50%,-50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%,-50%) scale(.06); }
+  }
+  @keyframes clum-orb-wave {
+    0% { opacity: .95; transform: translate(-50%,-50%) scale(.25); }
+    100% { opacity: 0; transform: translate(-50%,-50%) scale(5.5); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #clum-energy-orb .orb-aura { animation: none !important; }
+  .clum-orb-trail, .clum-orb-wave { animation-duration: .15s !important; }
+}

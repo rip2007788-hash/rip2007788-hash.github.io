@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061117">
+  <meta name="description" content="Cℓum — VALORANT player profile">
+  <title>Cℓum — VALORANT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="valorant.css">
+  <link rel="stylesheet" href="../clum-energy-orb.css">
+  <link rel="stylesheet" href="../clum-glitch-transitions.css">
+</head>
+<body>
+  <main class="valorant-page">
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="../home/index.html" aria-label="Cℓum — на главную">Cℓum<span>.</span></a>
+      <div class="topbar-center"><span class="status-dot"></span> PERSONAL GAME PROFILE</div>
+      <a class="back-link" href="../game-profiles/index.html"><span aria-hidden="true">←</span> BACK TO GAME PROFILES</a>
+    </header>
+
+    <section class="hero-layout" aria-labelledby="page-title">
+      <div class="profile-column">
+        <div class="section-kicker"><span class="kicker-line"></span> PLAYER IDENTITY <span class="kicker-index">01 / 05</span></div>
+
+        <div class="title-lockup">
+          <div class="valorant-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="game-name">RIOT GAMES <span> // </span> TACTICAL FPS</p>
+          <h1 id="page-title">VALO<span>RANT</span></h1>
+          <p class="agent-line"><span class="agent-pulse"></span> AGENT VETO <b>·</b> PIXEL FORM</p>
+        </div>
+
+        <div class="identity-card">
+          <div class="card-topline">
+            <span class="micro-label">PLAYER ID</span>
+            <span class="live-label"><span></span> ONLINE PROFILE</span>
+          </div>
+          <div class="riot-label">RIOT ID</div>
+          <div class="riot-field">
+            <span id="riot-id">кастйан аператор#1734</span>
+            <button class="copy-icon" id="copy-riot" type="button" aria-label="Скопировать Riot ID" title="Скопировать Riot ID">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"></rect><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"></path></svg>
+            </button>
+          </div>
+          <button class="copy-button" id="copy-button" type="button">
+            <span class="copy-button-icon">▣</span>
+            <span class="copy-button-text">COPY RIOT ID</span>
+            <span class="copy-arrow">↗</span>
+          </button>
+          <p class="copy-feedback" id="copy-feedback" aria-live="polite">CLICK TO COPY PLAYER ID</p>
+        </div>
+
+        <div class="profile-footnote">
+          <span class="footnote-symbol">✦</span>
+          <span>NO RANK. NO STATS. JUST THE IDENTITY.</span>
+        </div>
+      </div>
+
+      <div class="visual-column">
+        <div class="visual-heading">
+          <span>VETO / COMBAT STATE</span>
+          <span class="visual-coordinates">06° 17' / PIXEL SECTOR</span>
+        </div>
+        <div class="veto-stage" id="veto-stage" aria-label="Veto меняет обычную форму на ультимативную">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <div class="stage-ring ring-one" aria-hidden="true"></div>
+          <div class="stage-ring ring-two" aria-hidden="true"></div>
+          <div class="stage-glow" aria-hidden="true"></div>
+          <div class="pixel-particles" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <img class="veto-animation" src="assets/veto.gif" alt="Veto — анимация перехода из обычной формы в ультимативную" fetchpriority="high">
+          <div class="stage-vignette" aria-hidden="true"></div>
+          <div class="stage-scan" aria-hidden="true"></div>
+        </div>
+        <div class="visual-footer">
+          <div class="state-indicator"><span class="state-dot"></span><span id="state-name">NORMAL / ULTIMATE TRANSFORMATION</span></div>
+          <div class="state-track"><span class="state-track-fill"></span></div>
+          <span class="cycle-label">ANIMATED GIF <b> // </b> LOOP</span>
+        </div>
+        <div class="visual-caption">THE POWER BENEATH THE SURFACE</div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Cℓum.exe <b>—</b> PERSONAL SPACE</span>
+      <span>VALORANT // VETO PROTOCOL</span>
+      <span class="footer-coordinates">EST. IN PIXELS <b>✦</b></span>
+    </footer>
+  </main>
+  <script src="valorant.js"></script>
+  <script src="../clum-energy-orb.js"></script>
+  <script src="../clum-glitch-transitions.js"></script>
+</body>
+</html>

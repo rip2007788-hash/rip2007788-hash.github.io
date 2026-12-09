@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050b10">
+  <meta name="description" content="Cℓum — Dead by Daylight player profile">
+  <title>Cℓum — Dead by Daylight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dead-by-daylight.css">
+  <link rel="stylesheet" href="../clum-energy-orb.css">
+  <link rel="stylesheet" href="../clum-glitch-transitions.css">
+</head>
+<body>
+  <main class="page">
+    <div class="ambient ambient-red" aria-hidden="true"></div>
+    <div class="ambient ambient-cyan" aria-hidden="true"></div>
+    <div class="fog fog-one" aria-hidden="true"></div>
+    <div class="fog fog-two" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="../home/index.html" aria-label="Cℓum — главная">Cℓum<span>.</span></a>
+      <span class="eyebrow page-index">GAME PROFILE / 03</span>
+      <a class="back" href="../game-profiles/index.html">← GAME PROFILES</a>
+    </header>
+
+    <section class="layout" aria-labelledby="page-title">
+      <div class="info">
+        <div class="eyebrow section-kicker"><span class="kicker-line"></span>SURVIVAL HORROR</div>
+        <h1 id="page-title">DEAD BY <span>DAYLIGHT</span></h1>
+        <p class="description">Погоня Вескера за Лори Строуд. Холодная бирюзовая цветокоррекция, густой туман и атмосфера ночной охоты.</p>
+
+        <div class="profile-meta">
+          <span class="meta-dot"></span>
+          <span>THE ENTITY IS WATCHING</span>
+        </div>
+
+        <div class="data-label">PLAYER ID</div>
+        <div class="data-box">
+          <strong id="player-id">1284063096</strong>
+          <button class="copy-icon" type="button" data-copy aria-label="Скопировать Player ID" title="Скопировать ID">▣</button>
+        </div>
+        <button class="action" type="button" data-copy>COPY PLAYER ID</button>
+        <span class="copy-status" role="status" aria-live="polite"></span>
+        <a class="action secondary" href="../game-profiles/index.html">← BACK TO GAME PROFILES</a>
+      </div>
+
+      <div class="art-panel">
+        <div class="art-frame">
+          <div class="frame-corner corner-tl"></div>
+          <div class="frame-corner corner-tr"></div>
+          <div class="frame-corner corner-bl"></div>
+          <div class="frame-corner corner-br"></div>
+          <img src="assets/dbd-chase.gif" alt="Вескер преследует Лори Строуд в тёмном лесу" class="chase-art">
+          <div class="image-scan" aria-hidden="true"></div>
+          <div class="image-vignette" aria-hidden="true"></div>
+          <span class="frame-index">DBD // 001</span>
+        </div>
+        <div class="art-caption"><span></span>WESKER × LAURIE / THE CHASE<span></span></div>
+      </div>
+    </section>
+    <div class="bottom-mark" aria-hidden="true">CℓUM ARCHIVE <span>•</span> SURVIVOR RECORD</div>
+  </main>
+  <script src="dead-by-daylight.js"></script>
+  <script src="../clum-energy-orb.js"></script>
+  <script src="../clum-glitch-transitions.js"></script>
+</body>
+</html>
