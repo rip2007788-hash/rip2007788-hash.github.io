@@ -1,0 +1,149 @@
+/* Cℓum.exe — Energy Portal contact sequence */
+#clum-contact-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482500;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: radial-gradient(circle at center, rgba(2,18,28,.25), rgba(1,5,10,.96) 68%);
+  transition: opacity .35s ease, visibility .35s ease;
+}
+#clum-contact-portal.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+#clum-contact-portal .portal-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 0 12%, rgba(0,0,0,.32) 48%, rgba(0,0,0,.9) 100%);
+}
+#clum-contact-portal .portal-core {
+  position: relative;
+  width: min(22vw, 180px);
+  min-width: 100px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(.08);
+  background: radial-gradient(circle, #f3ffff 0 3%, #9affff 7%, #20dff2 16%, rgba(0,166,255,.55) 34%, rgba(0,120,255,.12) 57%, transparent 72%);
+  filter: drop-shadow(0 0 18px rgba(0,235,255,.95));
+}
+#clum-contact-portal.is-active .portal-core {
+  animation: clum-portal-form 1.15s cubic-bezier(.15,.7,.18,1) .18s forwards;
+}
+#clum-contact-portal .portal-ring {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: min(30vw, 260px);
+  min-width: 145px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(115,250,255,.85);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.12) rotateX(68deg);
+  box-shadow: 0 0 18px rgba(0,230,255,.6), inset 0 0 18px rgba(0,230,255,.35);
+}
+#clum-contact-portal .portal-ring.ring-two {
+  border-color: rgba(67,160,255,.7);
+  box-shadow: 0 0 25px rgba(0,145,255,.55), inset 0 0 18px rgba(0,145,255,.25);
+}
+#clum-contact-portal.is-active .ring-one {
+  animation: clum-portal-ring 1.45s ease-out .35s forwards;
+}
+#clum-contact-portal.is-active .ring-two {
+  animation: clum-portal-ring 1.6s ease-out .55s forwards;
+}
+#clum-contact-portal .portal-label {
+  position: absolute;
+  left: 16px; right: 16px;
+  top: calc(50% + min(20vw, 175px));
+  text-align: center;
+  color: #dfffff;
+  opacity: 0;
+  transform: translateY(9px);
+  font: 600 clamp(11px, 1.4vw, 15px) 'Share Tech Mono', monospace;
+  letter-spacing: .24em;
+  text-shadow: 0 0 12px rgba(0,235,255,.9);
+}
+#clum-contact-portal .portal-label::after {
+  content: "";
+  display: block;
+  width: min(220px, 55vw);
+  height: 1px;
+  margin: 13px auto 0;
+  background: linear-gradient(90deg, transparent, #65f8ff, transparent);
+  box-shadow: 0 0 10px #20dff2;
+}
+#clum-contact-portal.is-active .portal-label {
+  animation: clum-portal-label .6s ease 1.05s forwards;
+}
+#clum-contact-portal .portal-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+#clum-contact-portal .portal-particle {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: var(--size, 4px); height: var(--size, 4px);
+  border-radius: 50%;
+  background: #bfffff;
+  box-shadow: 0 0 8px 2px rgba(0,225,255,.8);
+  opacity: 0;
+  transform: translate(-50%,-50%);
+}
+#clum-contact-portal.is-active .portal-particle {
+  animation: clum-portal-particle var(--duration, 1.15s) cubic-bezier(.12,.65,.25,1) var(--delay, 0s) forwards;
+}
+body.clum-contact-animating .landing .menu,
+body.clum-contact-animating .landing .corner,
+body.clum-contact-animating .landing .footer-mark {
+  animation: clum-menu-dissolve .55s ease forwards;
+}
+body.clum-contact-animating .landing .ambient-glow,
+body.clum-contact-animating .landing .petals {
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+@keyframes clum-menu-dissolve {
+  0% { opacity: 1; filter: none; transform: scale(1); }
+  45% { opacity: .7; filter: blur(2px) hue-rotate(35deg); transform: scale(1.025) translateY(-4px); }
+  100% { opacity: 0; filter: blur(9px); transform: scale(.94) translateY(-12px); }
+}
+@keyframes clum-portal-form {
+  0% { opacity: 0; transform: scale(.08); filter: brightness(2.5); }
+  45% { opacity: 1; transform: scale(.78); }
+  75% { opacity: 1; transform: scale(1.18); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+@keyframes clum-portal-ring {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.12) rotateX(68deg); }
+  18% { opacity: .95; }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(3.9) rotateX(68deg); }
+}
+@keyframes clum-portal-label {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes clum-portal-particle {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.3); }
+  12% { opacity: .95; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.08); }
+}
+@media (max-width: 700px) {
+  #clum-contact-portal .portal-label {
+    top: calc(50% + 125px);
+    letter-spacing: .16em;
+    font-size: 11px;
+  }
+  #clum-contact-portal .portal-core { width: 145px; }
+  #clum-contact-portal .portal-ring { width: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #clum-contact-portal, #clum-contact-portal * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  body.clum-contact-animating .landing .menu { animation-duration: .01ms !important; }
+}

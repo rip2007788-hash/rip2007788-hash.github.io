@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#061117">
+  <title>Cℓum — Mobile Legends</title>
+  <link rel="stylesheet" href="mobile-legends.css">
+  <link rel="stylesheet" href="../clum-energy-orb.css">
+  <link rel="stylesheet" href="../clum-glitch-transitions.css">
+</head>
+<body>
+  <main class="page mlbb-page">
+    <header class="topbar">
+      <a class="brand" href="../home/index.html">Cℓum<span>.</span></a>
+      <span class="eyebrow">GAME PROFILE / 04</span>
+      <a class="back" href="../game-profiles/index.html">← GAME PROFILES</a>
+    </header>
+
+    <section class="mlbb-wrap">
+      <div class="mlbb-intro">
+        <div class="eyebrow">MOBA / HERO ARCHIVE</div>
+        <h1>MOBILE <span>LEGENDS</span></h1>
+        <p>PLAYER ID <strong>1029034998 (6488)</strong></p>
+        <div class="mlbb-actions">
+          <button class="action" id="copy-player-id" type="button">COPY PLAYER ID</button>
+          <a class="action secondary" href="../game-profiles/index.html">← BACK TO GAME PROFILES</a>
+        </div>
+      </div>
+
+      <section class="gallery-block" aria-label="Hero artwork gallery">
+        <div class="gallery-heading">
+          <div><div class="eyebrow">LOADING SCREENS</div><h2>HERO <span>ARTWORK</span></h2></div>
+          <span>4 IMAGES / AUTO ROTATION</span>
+        </div>
+        <div class="gallery-shell">
+          <div class="gallery-frame">
+            <img id="mlbb-gallery" src="../assets/mlbb-gallery-1.jpg" alt="Mobile Legends loading artwork">
+          </div>
+          <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress"></span></div>
+          <div class="gallery-dots" id="gallery-dots" aria-label="Gallery slides"></div>
+        </div>
+      </section>
+
+      <section class="hero-pool">
+        <div class="pool-heading">
+          <div><div class="eyebrow">ALL SEASONS / PERSONAL RECORD</div><h2>HERO <span>POOL</span></h2></div>
+          <span class="hero-count">30 HEROES</span>
+        </div>
+        <div class="hero-grid" id="hero-grid"></div>
+      </section>
+    </section>
+  </main>
+  <script src="mobile-legends.js"></script>
+  <script src="../clum-energy-orb.js"></script>
+  <script src="../clum-glitch-transitions.js"></script>
+</body>
+</html>

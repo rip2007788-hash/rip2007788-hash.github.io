@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+  --cyan: #21e5ef;
+  --cyan-soft: #8af8f5;
+  --deep: #061117;
+  --line: rgba(38, 225, 238, .82);
+  --text: #d9ffff;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; min-height: 100%; margin: 0; }
+body {
+  background: var(--deep);
+  color: var(--text);
+  font-family: 'Rajdhani', 'Share Tech Mono', monospace;
+  overflow: hidden;
+}
+button, a { font: inherit; }
+
+.landing {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: #061117;
+  /* Keep the original square artwork proportional instead of zooming/cropping it. */
+  background-image: url("../assets/main-background.png");
+  background-position: center center;
+  background-size: auto 100%;
+  background-repeat: no-repeat;
+}
+.landing::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: -2;
+  background: url("../assets/main-background.png") center / cover no-repeat;
+  filter: blur(18px);
+  opacity: .24;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+.background-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(2, 10, 15, .55), rgba(2, 10, 15, .16) 48%, rgba(2, 10, 15, .55)),
+    linear-gradient(0deg, rgba(2, 9, 14, .72), transparent 34%, rgba(2, 9, 14, .22));
+}
+.ambient-glow {
+  position: absolute;
+  width: 38rem;
+  height: 38rem;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: .13;
+  background: #00eaff;
+  animation: breathe 6s ease-in-out infinite alternate;
+}
+.glow-one { top: -18rem; left: 8%; }
+.glow-two { right: -20rem; bottom: -22rem; animation-delay: -3s; }
+
+.menu {
+  position: relative;
+  z-index: 3;
+  width: min( min(92vw, 430px), 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem 1.4rem;
+  text-align: center;
+  transform: translateY(3vh);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: rgba(151, 247, 247, .8);
+  font: .72rem 'Share Tech Mono', monospace;
+  letter-spacing: .28em;
+  text-shadow: 0 0 12px rgba(0, 238, 255, .6);
+}
+.eyebrow span {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan));
+}
+.eyebrow span:last-child { transform: rotate(180deg); }
+.logo {
+  margin: .25rem 0 0;
+  color: #e7ffff;
+  font-size: clamp(3.2rem, 8vw, 5rem);
+  line-height: .98;
+  font-weight: 700;
+  letter-spacing: .045em;
+  text-shadow: 0 0 8px #2cefff, 0 0 25px rgba(0, 229, 245, .75), 0 0 55px rgba(0, 229, 245, .35);
+}
+.subtitle {
+  margin: .6rem 0 1.8rem;
+  color: rgba(169, 229, 232, .78);
+  font: .68rem 'Share Tech Mono', monospace;
+  letter-spacing: .25em;
+}
+
+.menu-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+}
+.menu-button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem 1fr 1.2rem;
+  align-items: center;
+  min-height: 58px;
+  padding: .65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: #d9ffff;
+  background: rgba(3, 17, 24, .20);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  text-decoration: none;
+  cursor: pointer;
+  font: 600 .98rem 'Share Tech Mono', monospace;
+  letter-spacing: .055em;
+  text-align: center;
+  box-shadow: inset 0 0 0 1px rgba(35, 228, 239, .10), 0 0 13px rgba(0, 226, 242, .10);
+  transition: color .22s ease, background .22s ease, box-shadow .22s ease, transform .22s ease, border-color .22s ease;
+}
+.menu-button::before, .menu-button::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--cyan);
+  background: #07151b;
+  transform: rotate(45deg);
+}
+.menu-button::before { left: -3px; top: calc(50% - 3px); }
+.menu-button::after { right: -3px; top: calc(50% - 3px); }
+.menu-button:hover, .menu-button:focus-visible {
+  outline: none;
+  color: #fff;
+  border-color: #a3ffff;
+  background: rgba(15, 204, 218, .17);
+  box-shadow: inset 0 0 22px rgba(0, 229, 239, .15), 0 0 22px rgba(0, 229, 239, .35);
+  transform: translateY(-2px);
+}
+.button-icon {
+  color: var(--cyan);
+  font-size: 1.45rem;
+  line-height: 1;
+  text-shadow: 0 0 10px rgba(0, 230, 245, .7);
+}
+.telegram-icon { font-size: 1.3rem; }
+.button-arrow {
+  color: rgba(128, 246, 246, .65);
+  font-size: 1rem;
+}
+.footer-mark {
+  margin-top: 1.8rem;
+  color: rgba(117, 204, 210, .65);
+  font: .58rem 'Share Tech Mono', monospace;
+  letter-spacing: .22em;
+}
+.tiny-star { color: var(--cyan); padding: 0 .45rem; }
+
+.corner {
+  position: absolute;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  opacity: .65;
+  pointer-events: none;
+}
+.corner-tl { top: 20px; left: 20px; border-top: 1px solid var(--cyan); border-left: 1px solid var(--cyan); }
+.corner-tr { top: 20px; right: 20px; border-top: 1px solid var(--cyan); border-right: 1px solid var(--cyan); }
+.corner-bl { bottom: 20px; left: 20px; border-bottom: 1px solid var(--cyan); border-left: 1px solid var(--cyan); }
+.corner-br { bottom: 20px; right: 20px; border-bottom: 1px solid var(--cyan); border-right: 1px solid var(--cyan); }
+
+.petals { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.petal {
+  position: absolute;
+  top: -30px;
+  width: var(--size);
+  height: calc(var(--size) * .62);
+  background: linear-gradient(135deg, #a4ffff, #13cbdc 65%, #087b9a);
+  clip-path: polygon(0 50%, 35% 0, 100% 35%, 65% 100%);
+  opacity: 0;
+  filter: drop-shadow(0 0 5px rgba(0, 238, 255, .65));
+  animation: fall var(--duration) linear var(--delay) infinite;
+}
+@keyframes fall {
+  0% { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: var(--opacity); }
+  50% { transform: translate3d(var(--drift), 52vh, 0) rotate(210deg); }
+  92% { opacity: var(--opacity); }
+  100% { transform: translate3d(calc(var(--drift) * -0.5), 112vh, 0) rotate(420deg); opacity: 0; }
+}
+@keyframes breathe {
+  from { transform: scale(.85); opacity: .08; }
+  to { transform: scale(1.12); opacity: .19; }
+}
+.toast {
+  position: absolute;
+  z-index: 5;
+  bottom: 34px;
+  left: 50%;
+  transform: translate(-50%, 12px);
+  padding: .65rem 1rem;
+  border: 1px solid rgba(38, 225, 238, .7);
+  background: rgba(3, 16, 23, .9);
+  color: #d9ffff;
+  font: .78rem 'Share Tech Mono', monospace;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  white-space: nowrap;
+}
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 600px) {
+  .landing { background-position: center center; background-size: auto 100%; }
+  .background-shade {
+    background: linear-gradient(0deg, rgba(2, 9, 14, .72), rgba(2, 10, 15, .24) 45%, rgba(2, 9, 14, .30));
+  }
+  .menu { width: min(88vw, 390px); transform: translateY(7vh); padding-inline: .4rem; }
+  .logo { font-size: clamp(3rem, 16vw, 4.4rem); }
+  .menu-button { min-height: 54px; font-size: .82rem; padding-inline: .7rem; }
+  .corner { width: 25px; height: 25px; }
+  .corner-tl, .corner-tr { top: 12px; }
+  .corner-bl, .corner-br { bottom: 12px; }
+  .corner-tl, .corner-bl { left: 12px; }
+  .corner-tr, .corner-br { right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* First-visit Cℓum.exe startup screen */
+.boot-screen {
+  position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center;
+  overflow: hidden; background: #030b10; color: #dfffff;
+  opacity: 1; visibility: visible;
+  transition: opacity .55s ease, visibility .55s ease;
+}
+.boot-already-seen .boot-screen { display: none; }
+.boot-screen.is-closing { opacity: 0; visibility: hidden; pointer-events: none; }
+.boot-grid {
+  position: absolute; inset: 0; opacity: .19;
+  background-image: linear-gradient(rgba(38,225,238,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38,225,238,.12) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse at center, #000 10%, transparent 76%);
+}
+.boot-content { position: relative; width: min(82vw, 390px); text-align: center; }
+.boot-orbit {
+  position: relative; width: 92px; height: 92px; margin: 0 auto 25px;
+  border: 1px solid rgba(33,229,239,.24); border-radius: 50%;
+  box-shadow: 0 0 28px rgba(0,225,245,.12), inset 0 0 25px rgba(0,225,245,.08);
+  animation: boot-spin 3s linear infinite;
+}
+.boot-orbit::before, .boot-orbit::after {
+  content: ""; position: absolute; border: 1px solid rgba(33,229,239,.55);
+  border-radius: 50%; inset: 10px; transform: rotateX(68deg);
+}
+.boot-orbit::after { inset: 19px -5px; transform: rotateY(68deg); opacity: .6; }
+.boot-orbit span {
+  position: absolute; width: 9px; height: 9px; left: 9px; top: 16px; border-radius: 50%;
+  background: #dfffff; box-shadow: 0 0 9px 3px #21e5ef, 0 0 22px 8px rgba(0,225,245,.7);
+}
+.boot-orbit i {
+  position: absolute; inset: 30px; border-radius: 50%;
+  background: #eaffff; box-shadow: 0 0 12px 5px #21e5ef, 0 0 32px 13px rgba(0,225,245,.4);
+}
+.boot-brand {
+  font: 700 2.2rem 'Rajdhani', sans-serif; letter-spacing: .08em;
+  text-shadow: 0 0 12px #21e5ef, 0 0 35px rgba(0,225,245,.65);
+}
+.boot-brand span { color: #50dce7; font: .9rem 'Share Tech Mono', monospace; }
+.boot-status {
+  min-height: 1.2em; margin: 17px 0 13px; color: rgba(165,245,248,.78);
+  font: .68rem 'Share Tech Mono', monospace; letter-spacing: .18em;
+}
+.boot-progress {
+  height: 3px; width: 100%; overflow: hidden; background: rgba(55,210,220,.13);
+  box-shadow: 0 0 12px rgba(0,225,245,.12);
+}
+.boot-progress span {
+  display: block; width: 0; height: 100%;
+  background: linear-gradient(90deg, #087e9a, #9bffff);
+  box-shadow: 0 0 12px #21e5ef; transition: width .16s linear;
+}
+.boot-meta {
+  display: flex; justify-content: space-between; margin-top: 9px;
+  color: rgba(137,214,220,.56); font: .58rem 'Share Tech Mono', monospace; letter-spacing: .12em;
+}
+.boot-skip {
+  margin-top: 28px; padding: 8px 13px; border: 1px solid rgba(33,229,239,.38);
+  background: rgba(4,23,30,.5); color: rgba(183,250,250,.72);
+  font: .62rem 'Share Tech Mono', monospace; letter-spacing: .12em; cursor: pointer;
+  transition: .2s ease;
+}
+.boot-skip:hover { border-color: #9bffff; color: #fff; box-shadow: 0 0 16px rgba(0,225,245,.25); }
+.boot-version {
+  position: absolute; bottom: 24px; color: rgba(114,202,210,.35);
+  font: .55rem 'Share Tech Mono', monospace; letter-spacing: .2em;
+}
+@keyframes boot-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-orbit { animation: none; }
+  .boot-screen, .boot-progress span { transition: none; }
+}

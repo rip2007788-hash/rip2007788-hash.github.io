@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061117">
+  <meta name="description" content="Cℓum — personal gaming space">
+  <script>
+    try {
+      if (localStorage.getItem('clum_boot_completed') === '1') {
+        document.documentElement.classList.add('boot-already-seen');
+      }
+    } catch (e) {}
+  </script>
+
+  <title>Cℓum — Personal Space</title>
+  
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="../clum-energy-orb.css">
+  <link rel="stylesheet" href="../clum-glitch-transitions.css">
+  <link rel="stylesheet" href="../clum-energy-portal.css">
+</head>
+<body>
+  <div class="boot-screen" id="boot-screen" aria-label="Cℓum.exe startup" aria-live="polite">
+    <div class="boot-grid" aria-hidden="true"></div>
+    <div class="boot-content">
+      <div class="boot-orbit" aria-hidden="true"><span></span><i></i></div>
+      <div class="boot-brand">Cℓum<span>.exe</span></div>
+      <div class="boot-status" id="boot-status">INITIALIZING PERSONAL SPACE</div>
+      <div class="boot-progress"><span id="boot-progress-bar"></span></div>
+      <div class="boot-meta"><span id="boot-percent">00%</span><span>SECURE SESSION</span></div>
+      <button class="boot-skip" id="boot-skip" type="button">SKIP INTRO ↗</button>
+    </div>
+    <div class="boot-version">SYSTEM BOOT // CℓUM-OS</div>
+  </div>
+
+  <main class="landing" aria-label="Cℓum main menu">
+    <div class="background-shade" aria-hidden="true"></div>
+    <div class="ambient-glow glow-one" aria-hidden="true"></div>
+    <div class="ambient-glow glow-two" aria-hidden="true"></div>
+    <div class="petals" id="petals" aria-hidden="true"></div>
+
+    <section class="menu" aria-label="Main navigation">
+      <div class="eyebrow"><span></span> PERSONAL SPACE <span></span></div>
+      <h1 class="logo">Cℓum</h1>
+      <p class="subtitle">WELCOME TO MY WORLD</p>
+
+      <nav class="menu-actions" aria-label="Main links">
+        <a class="menu-button" href="../game-profiles/index.html">
+          <span class="button-icon" aria-hidden="true">⌘</span>
+          <span>GAME PROFILES</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="menu-button" href="../social-media/index.html">
+          <span class="button-icon" aria-hidden="true">◎</span>
+          <span>SOCIAL MEDIA</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="menu-button contact-button" href="https://t.me/Zet_and_Selfs">
+          <span class="button-icon" aria-hidden="true">✉</span>
+          <span>WRITE TO ME</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="footer-mark"><span class="tiny-star">✦</span> EST. IN PIXELS <span class="tiny-star">✦</span></div>
+    </section>
+
+    <div class="corner corner-tl" aria-hidden="true"></div>
+    <div class="corner corner-tr" aria-hidden="true"></div>
+    <div class="corner corner-bl" aria-hidden="true"></div>
+    <div class="corner corner-br" aria-hidden="true"></div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+  
+  <script src="index.js"></script>
+  <script src="../clum-energy-orb.js"></script>
+  <script src="../clum-glitch-transitions.js"></script>
+  <script src="../clum-energy-portal.js"></script>
+</body>
+</html>
