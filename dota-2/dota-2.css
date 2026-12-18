@@ -1,34 +1,108 @@
-@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;600;700&display=swap');
-:root{--cyan:#25e4eb;--soft:#a5ffff;--bg:#061117;--muted:#91b3ba;--line:rgba(37,228,235,.55)}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:#e4ffff;font-family:Rajdhani,monospace}
-a{color:inherit;text-decoration:none}button{font:inherit}
-.page{min-height:100vh;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 70% 48%,rgba(0,200,220,.13),transparent 42%),#061117}
-.page:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(40,210,220,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(40,210,220,.035) 1px,transparent 1px);background-size:38px 38px;opacity:.5}
-.topbar{height:72px;padding:0 clamp(18px,4vw,60px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(37,228,235,.2);background:rgba(3,14,20,.55)}
-.brand{font-size:1.55rem;font-weight:700;text-shadow:0 0 15px #1bcbd7}.brand span{color:var(--cyan)}
-.topbar .back{font: .75rem 'Share Tech Mono';letter-spacing:.12em;color:#9be9eb}.eyebrow{font: .7rem 'Share Tech Mono';letter-spacing:.25em;color:var(--cyan)}
-
-.layout{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 72px);padding:38px 20px;overflow:hidden}
-.info{position:relative;z-index:3;width:min(520px,calc(100vw - 36px));padding:clamp(22px,3vw,34px);border:1px solid rgba(37,228,235,.42);background:rgba(3,15,21,.68);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 18px 70px rgba(0,0,0,.42),0 0 34px rgba(0,210,225,.10)}
-.info h1{font-size:clamp(2rem,4vw,3.8rem);line-height:.98;margin:.55rem 0 1.1rem;letter-spacing:.035em}.info h1 span{color:var(--cyan)}
-.info p{color:#b4d2d7;line-height:1.55;margin-bottom:1.15rem}
-.data-label{font:.68rem 'Share Tech Mono';letter-spacing:.18em;color:#70cbd0;margin:1.25rem 0 .45rem}
-.data-box{border:1px solid var(--line);background:rgba(4,22,29,.62);padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px}
-.data-box strong{font:.9rem 'Share Tech Mono';overflow-wrap:anywhere}
-.action{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:49px;margin-top:12px;padding:10px 14px;border:1px solid var(--line);background:rgba(4,22,29,.48);color:#dfffff;font:.8rem 'Share Tech Mono';letter-spacing:.1em;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
-.action:hover,.action:focus-visible{outline:none;background:rgba(27,215,226,.20);box-shadow:0 0 20px rgba(37,228,235,.18);border-color:var(--soft)}
-.action.secondary{border-color:rgba(122,190,197,.42);color:#b6d6da;background:rgba(4,22,29,.38)}
-.art-panel{position:absolute;z-index:1;inset:0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,188,220,.13),rgba(2,10,16,.22) 58%,rgba(2,10,16,.58) 100%)}
-.art-panel img,.art-panel .art-video{display:block;width:min(78vw,calc(100vh - 110px));height:min(78vw,calc(100vh - 110px));max-width:100%;max-height:calc(100vh - 100px);object-fit:contain;border:0;opacity:.76;filter:drop-shadow(0 0 38px rgba(0,190,230,.22));box-shadow:none}
-.art-caption{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#8ce9e9;font:.75rem 'Share Tech Mono';letter-spacing:.2em;text-shadow:0 0 12px #00d9e8;opacity:.85}
-.note{font-size:.8rem;color:#83aeb5;margin-top:12px}
-
-@media(max-width:760px){
-  .layout{min-height:calc(100svh - 62px);padding:26px 16px}
-  .art-panel img,.art-panel .art-video{width:min(94vw,calc(100svh - 90px));height:min(94vw,calc(100svh - 90px));max-height:calc(100svh - 82px);opacity:.48}
-  .info{width:min(500px,calc(100vw - 32px));padding:22px;background:rgba(3,15,21,.76)}
-  .info h1{font-size:2.5rem}
-  .topbar{height:62px}
-  .art-caption{bottom:8px;font-size:.65rem}
+:root {
+  --bg: #061117;
+  --cyan: #25e4eb;
+  --muted: #a9cad2;
+  --line: rgba(99, 215, 227, .25);
 }
-@media(prefers-reduced-motion:reduce){.art-panel .art-video{visibility:hidden}}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: #e4ffff; font-family: Rajdhani, Arial, sans-serif }
+a { color: inherit; text-decoration: none }
+.page {
+  position: relative; isolation: isolate; min-height: 100vh;
+  background: radial-gradient(ellipse at 60% 40%, rgba(0,200,220,.13), transparent 49%), var(--bg);
+}
+.page::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image: linear-gradient(rgba(40,210,220,.025) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(40,210,220,.025) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+.layout {
+  position: relative; isolation: isolate; display: flex; justify-content: center;
+  align-items: flex-start; min-height: calc(100svh - 72px);
+  padding: clamp(150px, calc(64svh - 145px), 61svh) 16px 36px;
+}
+.art-panel {
+  position: absolute; z-index: -1; inset: 0 0 auto; display: flex; justify-content: center;
+  height: calc(100svh - 72px); overflow: hidden; pointer-events: none;
+}
+.art-video {
+  width: min(94vw, 95svh); height: min(94vw, 95svh); display: block; object-fit: cover;
+  opacity: .88;
+  mask-image: radial-gradient(ellipse 52% 55% at 50% 43%, #000 48%, transparent 100%);
+}
+.info {
+  width: min(100%, 520px); padding: clamp(18px, 2.5vw, 30px);
+  color: #e4ffff; background: rgba(3, 15, 23, .89);
+  border: 1px solid rgba(37, 228, 235, .38);
+  box-shadow: 0 18px 66px rgba(0,0,0,.32);
+  font-variant-numeric: tabular-nums;
+}
+.info a:hover, .info summary:hover { color: var(--cyan) }
+.info :focus-visible { outline: 2px solid #8affe7; outline-offset: 3px }
+.dota-heading, .dota-source, #dota-record {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .45rem;
+}
+.art-caption, .dota-profile, .dota-metrics dt, .info h2 {
+  font: .8rem 'Share Tech Mono', Rajdhani, Arial, sans-serif;
+  letter-spacing: .09em; text-transform: uppercase; color: var(--muted);
+}
+.art-caption { color: var(--cyan); letter-spacing: .22em }
+.info h1 { margin: .25rem 0 0; line-height: .96; font-size: clamp(2.4rem, 4vw, 3.65rem); letter-spacing: .035em }
+.info h1 span, .dota-profile span { color: var(--cyan) }
+.dota-profile { text-align: right; padding-block: 6px }
+.dota-profile strong { display: block; margin-top: .35rem; letter-spacing: .035em; font-weight: normal; font-size: 1.05rem }
+.dota-metrics {
+  display: grid; grid-template-columns: 1fr 1.3fr .8fr; border-top: 1px solid var(--line);
+  padding: 18px 0 10px; margin: 18px 0 0;
+}
+.dota-metrics div:nth-child(2) { text-align: center }
+.dota-metrics div:last-child { text-align: right }
+.dota-metrics dd {
+  font: 600 clamp(1.45rem, 5vw, 1.92rem)/1.1 Rajdhani, sans-serif;
+  margin: 6px 0 0; white-space: nowrap;
+}
+#dota-record { margin: 2px 0 16px; color: var(--muted); font-size: .96rem }
+#dota-record strong { color: #81eff1; font-weight: 600 }
+.info summary {
+  display: flex; justify-content: space-between; align-items: center;
+  min-height: 48px; padding: 9px 0; gap: .35rem; list-style: none;
+  border-block: 1px solid var(--line); cursor: pointer; font-weight: 600; font-size: 1.1rem;
+}
+.info summary::-webkit-details-marker { display: none }
+.info summary::after {
+  content: ""; width: .56rem; height: .56rem; border: solid var(--cyan); border-width: 0 2px 2px 0;
+  transform: rotate(45deg); margin: -.25rem .4rem 0 0;
+}
+.info details[open] summary::after { transform: rotate(225deg); margin-top: .25rem }
+.info h2 { color: var(--cyan); margin: 1.35rem 0 .4rem }
+.info ol { list-style: none; padding: 0; margin: 0 }
+#dota-heroes li, #dota-matches a {
+  display: grid; grid-template-columns: 1.5fr 1fr .8fr; gap: 8px; align-items: center;
+  padding: 7px 0; border-bottom: 1px solid rgba(99,215,227,.13);
+}
+#dota-matches a { grid-template-columns: .8fr 1.6fr 1.2fr .95fr; min-height: 44px }
+#dota-heroes li span:last-child, #dota-matches a span:last-child { text-align: right }
+#dota-matches a span:first-child, #dota-heroes li span:nth-child(2) { color: var(--muted) }
+.dota-win span:nth-child(3) { color: #82e9cb }
+.dota-loss span:nth-child(3) { color: #ffabae }
+.dota-source, .dota-note, #dota-status { margin: 14px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.4 }
+.dota-source a { color: #d3fdfd; padding: 6px 0; margin-block: -6px }
+@media (max-aspect-ratio: 1/1) {
+  .layout { padding-top: min(49svh, 65vw); min-height: calc(100svh - 62px) }
+  .art-video { height: min(110vw, 92svh); width: min(110vw, 92svh); flex-shrink: 0 }
+}
+@media (max-width: 475px) {
+  .dota-metrics dt { font-size: .73rem; letter-spacing: .04em }
+  #dota-record { font-size: .88rem }
+  .dota-source { font-size: .8rem }
+  #dota-matches a { grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 10px 0 }
+  #dota-matches a span:first-child { grid-row: 2; font-size: .85rem }
+  #dota-matches a span:nth-child(3) { text-align: right }
+  #dota-matches a span:last-child { font-size: .85rem }
+}
+@media (max-height: 670px) and (min-aspect-ratio: 1/1) {
+  .layout { padding-top: 30svh }
+  .art-panel { height: 100svh }
+}

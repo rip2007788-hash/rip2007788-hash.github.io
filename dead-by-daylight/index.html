@@ -4,67 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050b10">
-  <meta name="description" content="Cℓum — Dead by Daylight player profile">
+  <meta name="description" content="Cℓum — Dead by Daylight, Wesker, Laurie Strode">
   <title>Cℓum — Dead by Daylight</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="dead-by-daylight.css">
+  <link rel="icon" href="../assets/clum.svg">
+  <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../clum-energy-orb.css">
   <link rel="stylesheet" href="../clum-glitch-transitions.css">
+  <link rel="stylesheet" href="../null/game.css">
+  <link rel="stylesheet" href="skill-check.css">
 </head>
-<body>
+<body data-page="dead-by-daylight">
   <main class="page">
-    <div class="ambient ambient-red" aria-hidden="true"></div>
-    <div class="ambient ambient-cyan" aria-hidden="true"></div>
-    <div class="fog fog-one" aria-hidden="true"></div>
-    <div class="fog fog-two" aria-hidden="true"></div>
-
     <header class="topbar">
-      <a class="brand" href="../home/index.html" aria-label="Cℓum — главная">Cℓum<span>.</span></a>
-      <span class="eyebrow page-index">GAME PROFILE / 03</span>
-      <a class="back" href="../game-profiles/index.html">← GAME PROFILES</a>
+      <a class="brand" href="../home/index.html">Cℓum</a>
+      <a class="back" href="../game-profiles/index.html" data-ru="К играм" data-en="Games">К играм</a>
     </header>
-
     <section class="layout" aria-labelledby="page-title">
       <div class="info">
-        <div class="eyebrow section-kicker"><span class="kicker-line"></span>SURVIVAL HORROR</div>
         <h1 id="page-title">DEAD BY <span>DAYLIGHT</span></h1>
-        <p class="description">Погоня Вескера за Лори Строуд. Холодная бирюзовая цветокоррекция, густой туман и атмосфера ночной охоты.</p>
-
-        <div class="profile-meta">
-          <span class="meta-dot"></span>
-          <span>THE ENTITY IS WATCHING</span>
-        </div>
-
-        <div class="data-label">PLAYER ID</div>
-        <div class="data-box">
-          <strong id="player-id">1284063096</strong>
-          <button class="copy-icon" type="button" data-copy aria-label="Скопировать Player ID" title="Скопировать ID">▣</button>
-        </div>
-        <button class="action" type="button" data-copy>COPY PLAYER ID</button>
-        <span class="copy-status" role="status" aria-live="polite"></span>
-        <a class="action secondary" href="../game-profiles/index.html">← BACK TO GAME PROFILES</a>
+        <div class="data-label" data-ru="ID игрока" data-en="Player ID">ID игрока</div>
+        <strong id="player-id">1284063096</strong>
+        <button class="action" type="button" data-copy data-ru="Скопировать ID" data-en="Copy player ID">Скопировать ID</button>
       </div>
-
       <div class="art-panel">
         <div class="art-frame">
-          <div class="frame-corner corner-tl"></div>
-          <div class="frame-corner corner-tr"></div>
-          <div class="frame-corner corner-bl"></div>
-          <div class="frame-corner corner-br"></div>
-          <img src="assets/dbd-chase.gif" alt="Вескер преследует Лори Строуд в тёмном лесу" class="chase-art">
-          <div class="image-scan" aria-hidden="true"></div>
+          <div class="clum-dbd-art">
+            <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../assets/cards/dbd.webp">
+            <img class="chase-art" src="assets/dbd-chase.gif" width="354" height="346" alt="Вескер преследует Лори Строуд в тёмном лесу" fetchpriority="high">
+            </picture>
+            <button type="button" class="clum-dbd-moon" aria-label="Нажать на луну"></button>
+          </div>
           <div class="image-vignette" aria-hidden="true"></div>
-          <span class="frame-index">DBD // 001</span>
+          <div class="fog" aria-hidden="true"></div>
         </div>
-        <div class="art-caption"><span></span>WESKER × LAURIE / THE CHASE<span></span></div>
       </div>
     </section>
-    <div class="bottom-mark" aria-hidden="true">CℓUM ARCHIVE <span>•</span> SURVIVOR RECORD</div>
   </main>
-  <script src="dead-by-daylight.js"></script>
+  <section class="clum-dbd-hud" hidden role="dialog" aria-modal="true" aria-label="Проверка реакции">
+    <div class="clum-dbd-panel">
+      <button class="clum-dbd-close" type="button" aria-label="Закрыть">×</button>
+      <p class="clum-dbd-status" aria-live="polite"></p>
+      <button class="clum-dbd-dial" type="button" aria-label="Остановить стрелку">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="clum-dbd-track" cx="100" cy="100" r="82"/>
+          <circle class="clum-dbd-zone" cx="100" cy="100" r="82" pathLength="360"/>
+          <circle class="clum-dbd-perfect" cx="100" cy="100" r="82" pathLength="360"/>
+          <line class="clum-dbd-hand" x1="100" y1="30" x2="100" y2="15"/>
+        </svg>
+        <span>ПРОБЕЛ / ТАП</span>
+      </button>
+      <div class="clum-dbd-actions" hidden><button type="button" class="clum-dbd-again">Попробовать ещё раз</button></div>
+    </div>
+  </section>
+  <section class="clum-dbd-full-rift" role="dialog" aria-modal="true" aria-label="Разлом" hidden><div class="rift-layers"><video class="clum-dbd-clip-video" muted playsinline preload="none" aria-hidden="true" data-src="assets/clum-rift-hd.mp4"></video><img class="rift-portrait" data-src="assets/clum-null-silhouette.webp" alt="" aria-hidden="true"></div>
+
+    <button class="clum-dbd-full-rift-close" type="button">Закрыть</button>
+  </section>
+  <script src="../profiles.js"></script>
+  <script src="../common.js"></script>
+  <script src="../sound.js"></script>
   <script src="../clum-energy-orb.js"></script>
   <script src="../clum-glitch-transitions.js"></script>
+  <script src="dead-by-daylight.js"></script>
+  <script src="../null/game.js"></script>
+  <script src="skill-check.js"></script>
 </body>
 </html>

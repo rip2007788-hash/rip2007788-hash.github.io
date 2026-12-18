@@ -1,0 +1,46 @@
+
+  .clum-dbd-hud{position:fixed;z-index:10000;inset:0;display:grid;place-items:center;background:#050710b8}
+  .clum-dbd-hud[hidden],.clum-dbd-actions[hidden]{display:none}
+  .clum-dbd-panel{font-family:system-ui,sans-serif;color:#edf2ff;position:relative;text-align:center;padding:24px;width:min(340px,100%);display:grid;justify-items:center;gap:12px}
+  .clum-dbd-status{font-size:.82rem;letter-spacing:.13em;min-height:1.5em;margin:0}
+  .clum-dbd-dial{width:clamp(168px,48vw,216px);aspect-ratio:1;display:grid;place-items:center;position:relative;background:#0a0e19e8;color:inherit;border:0;border-radius:100%;cursor:pointer}
+  .clum-dbd-dial svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .clum-dbd-dial span{font-weight:750;letter-spacing:.16em;font-size:.81rem}
+  .clum-dbd-track{fill:none;stroke:#626d82;stroke-width:2}
+  .clum-dbd-zone{fill:none;stroke:#fff;stroke-width:6;transform-origin:100px 100px}
+  .clum-dbd-hand{stroke:#f15361;stroke-width:3;stroke-linecap:round;transform-origin:100px 100px}
+  .clum-dbd-actions{min-height:39px}
+  .clum-dbd-again,.clum-dbd-close{cursor:pointer;background:#1a2030;color:#ebeffa;border:1px solid #67738c;border-radius:5px;padding:8px 13px}
+  .clum-dbd-close{position:absolute;right:9px;top:2px}
+  .clum-dbd-dial[data-result="won"] .clum-dbd-hand{stroke:#86edbf}
+  .clum-dbd-dial[data-result="miss"] .clum-dbd-zone{stroke:#f15361}
+  .clum-dbd-zone{stroke:#90969e;stroke-width:9}
+  .clum-dbd-perfect{fill:none;stroke:#fff;stroke-width:9;transform-origin:100px 100px}
+.clum-dbd-full-rift{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#031417 0,#010708 57%,#010405 100%);isolation:isolate}
+.clum-dbd-full-rift[hidden]{display:none}
+.clum-dbd-full-rift .clum-dbd-clip-video{position:relative;inset:auto;width:min(100vw,100dvh);height:min(100vw,100dvh);object-fit:contain;visibility:visible;border-radius:0;background:#010405;mask-image:radial-gradient(ellipse at center,#000 58%,#000 68%,transparent 100%);}
+.clum-dbd-full-rift-close{position:absolute;z-index:2;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));padding:8px 13px;border:1px solid #477173;border-radius:5px;background:#061418;color:#e3fcff;cursor:pointer}
+@media (min-aspect-ratio:4/3){.clum-dbd-full-rift .clum-dbd-clip-video{mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
+
+.clum-dbd-art {position:relative;width:100%;height:100%;transition:transform .8s}
+.art-frame:hover .clum-dbd-art {transform:scale(1.025)}
+.art-frame:hover .clum-dbd-art .chase-art {transform:none}
+.clum-dbd-moon {position:absolute;left:var(--moon-x,33.3%);top:var(--moon-y,8.7%);
+  transform:translate(-50%,-50%);width:max(44px,11%);height:auto;aspect-ratio:1;border:0;border-radius:50%;
+  background:transparent;cursor:pointer;z-index:4}
+.clum-dbd-moon:focus-visible,.clum-dbd-hud button:focus-visible,.clum-dbd-full-rift-close:focus-visible{
+  outline:2px solid #a3d8ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce) {.clum-dbd-art{transition:none}.art-frame:hover .clum-dbd-art{transform:none}}
+
+.rift-layers{position:relative;width:min(100vw,100dvh);height:min(100vw,100dvh);isolation:isolate;overflow:hidden;
+mask-image:radial-gradient(ellipse at center,#000 59%,#000 69%,transparent 100%)}
+@media(min-aspect-ratio:4/3){.rift-layers{mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
+.clum-dbd-full-rift .rift-layers .clum-dbd-clip-video{position:absolute;inset:0;width:100%;height:100%;mask-image:none}
+.rift-portrait{position:absolute;left:15.70%;top:13.53%;width:68.60%;height:68.60%;display:block;max-width:none;object-fit:contain;pointer-events:none;opacity:0;
+mask-image:radial-gradient(ellipse at 50% 54%,#000 38%,#000 52%,transparent 73%)}
+.clum-dbd-hud {overflow:auto}
+.clum-dbd-panel {padding:48px 12px 12px}
+.clum-dbd-close,.clum-dbd-again,.clum-dbd-full-rift-close {min-width:44px;min-height:44px}
+.clum-dbd-dial {width:clamp(135px,min(48vw,100svh - 175px),216px)}
+.clum-dbd-status {letter-spacing:.06em}
+@media(max-height:430px){.clum-dbd-panel{gap:6px;padding-top:16px}.clum-dbd-status{max-width:70%}}

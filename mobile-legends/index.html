@@ -4,55 +4,82 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#061117">
-  <title>Cℓum — Mobile Legends</title>
+  <meta name="description" content="Cℓum — Mobile Legends: Bang Bang. Галерея и коллекция героев.">
+  <title>Cℓum — Mobile Legends: Bang Bang</title>
   <link rel="stylesheet" href="mobile-legends.css">
+  <link rel="icon" href="../assets/clum.svg">
+  <link rel="stylesheet" href="../common.css">
   <link rel="stylesheet" href="../clum-energy-orb.css">
   <link rel="stylesheet" href="../clum-glitch-transitions.css">
+  <link rel="stylesheet" href="../null/game.css">
 </head>
-<body>
-  <main class="page mlbb-page">
-    <header class="topbar">
-      <a class="brand" href="../home/index.html">Cℓum<span>.</span></a>
-      <span class="eyebrow">GAME PROFILE / 04</span>
-      <a class="back" href="../game-profiles/index.html">← GAME PROFILES</a>
-    </header>
+<body data-page="mobile-legends">
+  <header class="topbar"><a class="brand" href="../home/index.html">Cℓum</a><a class="back" href="../game-profiles/index.html" data-ru="К играм" data-en="Games">К играм</a></header>
+  <main class="mlbb-wrap">
+    <div class="mlbb-intro">
+      <h1>Mobile <span>Legends</span><small>Bang Bang</small></h1>
+      <div class="mlbb-profile">
+        <p><span data-ru="ID игрока" data-en="Player ID">ID игрока</span> <strong id="mlbb-id"></strong></p>
+        <button id="copy-player-id" type="button" data-ru="Копировать ID" data-en="Copy ID">Копировать ID</button>
+      </div>
+    </div>
 
-    <section class="mlbb-wrap">
-      <div class="mlbb-intro">
-        <div class="eyebrow">MOBA / HERO ARCHIVE</div>
-        <h1>MOBILE <span>LEGENDS</span></h1>
-        <p>PLAYER ID <strong>1029034998 (6488)</strong></p>
-        <div class="mlbb-actions">
-          <button class="action" id="copy-player-id" type="button">COPY PLAYER ID</button>
-          <a class="action secondary" href="../game-profiles/index.html">← BACK TO GAME PROFILES</a>
+    <section class="gallery-block" aria-labelledby="gallery-title">
+      <div class="gallery-frame">
+        <button type="button" id="gallery-open">
+          <img id="mlbb-gallery" src="../assets/mlbb-gallery-1.jpg" width="2048" height="921" alt="" fetchpriority="high">
+          <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        </button>
+      </div>
+      <div class="gallery-tools">
+        <h2 id="gallery-title" data-ru="Галерея" data-en="Gallery">Галерея</h2>
+        <span class="slide-count" id="gallery-count" aria-live="off">01 / 04</span>
+        <div id="gallery-dots"></div>
+        <div class="gallery-nav">
+          <button type="button" data-gallery-step="-1"><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+          <button type="button" id="gallery-play">
+            <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><path class="pause-icon" d="M8 4v16m8-16v16"/><path class="play-icon" d="M6 4v16l13-8z"/></svg>
+          </button>
+          <button type="button" data-gallery-step="1"><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div>
+    </section>
 
-      <section class="gallery-block" aria-label="Hero artwork gallery">
-        <div class="gallery-heading">
-          <div><div class="eyebrow">LOADING SCREENS</div><h2>HERO <span>ARTWORK</span></h2></div>
-          <span>4 IMAGES / AUTO ROTATION</span>
-        </div>
-        <div class="gallery-shell">
-          <div class="gallery-frame">
-            <img id="mlbb-gallery" src="../assets/mlbb-gallery-1.jpg" alt="Mobile Legends loading artwork">
-          </div>
-          <div class="gallery-progress" aria-hidden="true"><span id="gallery-progress"></span></div>
-          <div class="gallery-dots" id="gallery-dots" aria-label="Gallery slides"></div>
-        </div>
-      </section>
+    <section id="mlbb-season" hidden aria-labelledby="season-title"></section>
 
-      <section class="hero-pool">
-        <div class="pool-heading">
-          <div><div class="eyebrow">ALL SEASONS / PERSONAL RECORD</div><h2>HERO <span>POOL</span></h2></div>
-          <span class="hero-count">30 HEROES</span>
+    <section class="hero-pool" aria-labelledby="pool-title">
+      <div class="pool-heading">
+        <div>
+          <p data-ru="Все сезоны" data-en="All seasons">Все сезоны</p>
+          <h2 id="pool-title"><span data-ru="Мои герои" data-en="My heroes">Мои герои</span> <span id="hero-count" aria-live="polite"></span></h2>
         </div>
-        <div class="hero-grid" id="hero-grid"></div>
-      </section>
+        <label class="hero-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+          <input type="search" id="hero-search" maxlength="64" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="hero-grid" id="hero-grid"></div>
+      <p id="no-heroes" hidden data-ru="Совпадений нет. Попробуй другое имя." data-en="No matches. Try a different name.">Совпадений нет. Попробуй другое имя.</p>
     </section>
   </main>
-  <script src="mobile-legends.js"></script>
+
+  <dialog id="mlbb-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-toolbar">
+      <span class="slide-count" id="viewer-title" aria-live="polite"></span>
+      <button type="button" id="viewer-close" autofocus><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></svg></button>
+    </div>
+    <img id="viewer-image" alt="" width="2048" height="921">
+    <div class="gallery-nav">
+      <button type="button" data-gallery-step="-1"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+      <button type="button" data-gallery-step="1"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
+  <script src="../profiles.js"></script>
+  <script src="../common.js"></script>
+  <script src="../sound.js"></script>
   <script src="../clum-energy-orb.js"></script>
   <script src="../clum-glitch-transitions.js"></script>
+  <script src="mobile-legends.js"></script>
+  <script src="../null/game.js"></script>
 </body>
 </html>

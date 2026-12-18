@@ -34,7 +34,7 @@
   filter: drop-shadow(0 0 18px rgba(0,235,255,.95));
 }
 #clum-contact-portal.is-active .portal-core {
-  animation: clum-portal-form 1.15s cubic-bezier(.15,.7,.18,1) .18s forwards;
+  animation: clum-portal-form .86s cubic-bezier(.15,.7,.18,1) .06s forwards;
 }
 #clum-contact-portal .portal-ring {
   position: absolute;
@@ -53,10 +53,10 @@
   box-shadow: 0 0 25px rgba(0,145,255,.55), inset 0 0 18px rgba(0,145,255,.25);
 }
 #clum-contact-portal.is-active .ring-one {
-  animation: clum-portal-ring 1.45s ease-out .35s forwards;
+  animation: clum-portal-ring .89s ease-out .13s forwards;
 }
 #clum-contact-portal.is-active .ring-two {
-  animation: clum-portal-ring 1.6s ease-out .55s forwards;
+  animation: clum-portal-ring .96s ease-out .25s forwards;
 }
 #clum-contact-portal .portal-label {
   position: absolute;
@@ -80,7 +80,7 @@
   box-shadow: 0 0 10px #20dff2;
 }
 #clum-contact-portal.is-active .portal-label {
-  animation: clum-portal-label .6s ease 1.05s forwards;
+  animation: clum-portal-label .36s ease .42s forwards;
 }
 #clum-contact-portal .portal-particles {
   position: absolute;
@@ -101,8 +101,7 @@
   animation: clum-portal-particle var(--duration, 1.15s) cubic-bezier(.12,.65,.25,1) var(--delay, 0s) forwards;
 }
 body.clum-contact-animating .landing .menu,
-body.clum-contact-animating .landing .corner,
-body.clum-contact-animating .landing .footer-mark {
+body.clum-contact-animating .landing .corner {
   animation: clum-menu-dissolve .55s ease forwards;
 }
 body.clum-contact-animating .landing .ambient-glow,
@@ -146,4 +145,19 @@ body.clum-contact-animating .landing .petals {
 @media (prefers-reduced-motion: reduce) {
   #clum-contact-portal, #clum-contact-portal * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   body.clum-contact-animating .landing .menu { animation-duration: .01ms !important; }
+}
+
+#clum-contact-portal.is-null.is-active .portal-particle {
+  animation-direction: reverse;
+}
+#clum-contact-portal.is-null.is-active .portal-ring {
+  animation-direction: reverse;
+  border-style: dashed;
+}
+#clum-contact-portal.is-null.is-active .portal-core {
+  animation: clum-portal-form .75s ease-out both, clum-portal-dive .58s cubic-bezier(.73,0,.98,.58) .75s forwards;
+}
+@keyframes clum-portal-dive {
+  0% { transform: scale(1); }
+  100% { transform: scale(7); opacity: .18; }
 }
