@@ -1,0 +1,52 @@
+@font-face{font-family:Rajdhani;src:url(assets/fonts/Rajdhani-Medium.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:Rajdhani;src:url(assets/fonts/Rajdhani-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Rajdhani;src:url(assets/fonts/Rajdhani-Bold.woff2) format('woff2');font-weight:700 900;font-display:swap}
+@font-face{font-family:'Share Tech Mono';src:url(assets/fonts/ShareTechMono-Regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Rajdhani;src:url(assets/fonts/cyr.woff2) format('woff2');font-weight:100 900;unicode-range:U+0400-052F,U+2116;font-display:swap}
+@font-face{font-family:'Share Tech Mono';src:url(assets/fonts/cyr.woff2) format('woff2');font-weight:100 900;unicode-range:U+0400-052F,U+2116;font-display:swap}
+:root{color-scheme:dark;--edge:clamp(22px,4vw,82px);--header:72px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+html{background:#041016}
+button,a,input,summary{touch-action:manipulation}
+button,summary{cursor:pointer}
+:focus-visible{outline:2px solid #93f6ff;outline-offset:3px}
+::selection{background:#16767d;color:#fff}
+html.clum-paused *,html.clum-paused *::before,html.clum-paused *::after{animation-play-state:paused!important}
+header.topbar{
+  position:relative;display:flex;align-items:center;justify-content:flex-start;gap:clamp(16px,3vw,48px);
+  flex:0 0 var(--header);width:100%;height:var(--header);min-height:var(--header);padding:0 var(--edge);
+  background:rgba(3,13,19,.78);border:0;border-bottom:1px solid #17414b;z-index:5;
+}
+header.topbar a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header.topbar .brand{font:700 30px/1 Rajdhani,sans-serif;letter-spacing:.015em;color:#e3ffff;text-shadow:0 0 15px #00d9f25e}
+header.topbar .back{
+  font:500 .84rem 'Share Tech Mono',monospace;text-transform:uppercase;letter-spacing:.08em;
+  color:#b5dfe2;white-space:nowrap;gap:10px;
+}
+header.topbar .back::before{content:'';width:15px;height:12px;background:currentColor;clip-path:polygon(0 50%,38% 0,45% 10%,19% 44%,100% 44%,100% 56%,19% 56%,45% 90%,38% 100%)}
+header.topbar .back:hover,header.topbar .brand:hover{color:white;text-shadow:0 0 10px #00ddea8c}
+.clum-controls,.clum-locale{display:flex;align-items:center}
+.clum-controls{margin-left:auto;position:relative;z-index:6;gap:10px}
+.clum-controls button{
+  display:grid;place-items:center;position:relative;
+  width:44px;height:44px;min-width:0;margin:0;padding:0;border:0;background:none;color:#91acb3;
+  font:400 15px/1 'Share Tech Mono',monospace;letter-spacing:.04em;transition:color .15s ease;
+}
+.clum-controls button:hover,.clum-controls button:focus-visible{color:white}
+.clum-locale button[aria-pressed=true]{color:#87faff}
+.clum-locale button[aria-pressed=true]::after{content:'';position:absolute;bottom:6px;left:13px;right:13px;height:1px;background:currentColor}
+.clum-locale{position:relative}
+.clum-locale::before{content:'/';position:absolute;left:50%;transform:translateX(-50%);color:#527078;font:13px monospace}
+.clum-volume::before{position:absolute;left:-4px;content:'';height:19px;width:1px;background:#32515b}
+.clum-volume svg{width:21px;height:21px}
+.clum-volume[aria-pressed=true]{color:#acf4f7}
+.clum-volume[aria-pressed=true] .off,.clum-volume[aria-pressed=false] .on{display:none}
+.clum-feedback{pointer-events:none;position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  color:#d5ffff;opacity:0;transition:.18s;background:#07191f;border:1px solid #388b93;font:600 16px Rajdhani,sans-serif;
+  padding:12px 24px;z-index:9999;width:max-content;max-width:90vw;text-align:center;overflow-wrap:anywhere}
+.clum-feedback.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;user-select:text}
+@media(max-width:760px){:root{--edge:16px;--header:62px}header.topbar{gap:16px}header.topbar .back{font-size:.72rem;gap:7px;letter-spacing:.04em}header.topbar .brand{font-size:25px}.clum-controls{gap:4px}}
+@media(max-width:385px){header.topbar{gap:12px;padding:0 10px}header.topbar .back::before{width:11px}.clum-controls button{width:40px}}
+@media(max-width:336px){header.topbar .back::before{display:none}header.topbar{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

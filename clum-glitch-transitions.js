@@ -1,71 +1,80 @@
-/* Cℓum.exe — Digital Glitch page transitions */
+/* Cℓum.exe — carry the chosen game's signature through both halves of a cut. */
 (() => {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const duration = 500;
-  const bandCount = 12;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const key = 'clum_glitch_enter';
+  const games = ['valorant', 'mobile-legends', 'dead-by-daylight', 'dota-2'];
+  let layer, timer, leaving = false;
 
-  function makeLayer(mode) {
-    const layer = document.createElement('div');
+  function reset() {
+    clearTimeout(timer);
+    layer?.remove();
+    layer = null;
+    leaving = false;
+  }
+
+  function show(mode, theme) {
+    layer = document.createElement('div');
     layer.id = 'clum-glitch-layer';
-    layer.className = `is-${mode}`;
+    layer.className = 'is-' + mode;
+    layer.dataset.theme = theme;
     layer.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < bandCount; i++) {
-      const band = document.createElement('span');
-      band.className = 'glitch-band';
-      const direction = i % 2 === 0 ? -1 : 1;
-      const delay = mode === 'exit' ? Math.floor(Math.random() * 95) : i * 13;
-      band.style.setProperty('--band-top', `${(100 / bandCount) * i}%`);
-      band.style.setProperty('--band-height', `${100 / bandCount + .15}%`);
-      band.style.setProperty('--band-delay', `${delay}ms`);
-      band.style.setProperty('--from-x', `${direction * (105 + Math.random() * 35)}%`);
-      band.style.setProperty('--mid-x', `${direction * (4 + Math.random() * 13)}%`);
-      band.style.setProperty('--to-x', `${-direction * (105 + Math.random() * 35)}%`);
-      layer.appendChild(band);
+    const count = innerWidth < 700 || navigator.hardwareConcurrency <= 4 ? 6 : 12;
+    for (let i = 0; i < count; i++) {
+      const strip = document.createElement('span');
+      strip.className = 'glitch-band';
+      const sign = i % 2 ? 1 : -1;
+      strip.style.setProperty('--band-top', (100 / count * i) + '%');
+      strip.style.setProperty('--band-height', (100 / count + .15) + '%');
+      strip.style.setProperty('--delay', Math.floor(Math.random() * 45) + 'ms');
+      strip.style.setProperty('--edge', sign * 104 + '%');
+      strip.style.setProperty('--split', sign * (5 + Math.random() * 9) + '%');
+      layer.appendChild(strip);
     }
     document.body.appendChild(layer);
-    return layer;
   }
 
-  // Animate the page arriving after an internal navigation.
-  let entering = false;
   try {
-    entering = sessionStorage.getItem('clum_glitch_enter') === '1';
-    sessionStorage.removeItem('clum_glitch_enter');
-  } catch (e) {}
-  if (entering && !reduceMotion) {
-    const layer = makeLayer('enter');
-    document.body.classList.add('clum-glitch-enter');
-    window.setTimeout(() => {
-      layer.remove();
-      document.body.classList.remove('clum-glitch-enter');
-    }, duration + 180);
-  }
-
-  if (reduceMotion) return;
+    const raw = sessionStorage.getItem(key);
+    sessionStorage.removeItem(key);
+    const entry = JSON.parse(raw);
+    if (!reduced.matches && entry?.path === location.pathname && Date.now() - entry.time < 10000) {
+      show('enter', games.includes(entry.theme) ? entry.theme : 'home');
+      timer = setTimeout(reset, 340);
+    }
+  } catch { reset(); }
 
   document.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
-        event.shiftKey || event.altKey) return;
-    const link = event.target.closest && event.target.closest('a[href]');
-    if (!link || link.hasAttribute('download') || link.target === '_blank') return;
-    const rawHref = link.getAttribute('href');
-    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('javascript:') ||
-        rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
+    if (reduced.matches || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    let url;
+    try { url = new URL(link.href, location.href); } catch { return; }
+    if (url.origin !== location.origin || !/^https?:$/.test(url.protocol) ||
+        (url.pathname === location.pathname && url.search === location.search)) return;
 
-    let destination;
-    try { destination = new URL(link.href, window.location.href); } catch (e) { return; }
-    if (destination.origin !== window.location.origin) return;
-    if (destination.pathname === window.location.pathname &&
-        destination.search === window.location.search &&
-        destination.hash) return;
-    if (destination.href === window.location.href) return;
-
+    if (leaving) { event.preventDefault(); return; }
+    reset();
+    const theme = games.find(game => url.pathname.endsWith('/' + game + '/index.html')) ||
+      (games.includes(document.body.dataset.page) ? document.body.dataset.page : 'home');
+    try {
+      show('exit', theme);
+      window.Clum?.sound?.(link.matches('.game-card') ? 'card' : 'glitch');
+    } catch {
+      reset();
+      return; // Native navigation still works if an effect fails.
+    }
     event.preventDefault();
-    if (window.__clumGlitchNavigating) return;
-    window.__clumGlitchNavigating = true;
-    try { sessionStorage.setItem('clum_glitch_enter', '1'); } catch (e) {}
-    document.body.classList.add('clum-glitch-exit');
-    makeLayer('exit');
-    window.setTimeout(() => { window.location.href = destination.href; }, duration);
-  }, true);
+    leaving = true;
+    timer = setTimeout(() => {
+      try {
+        sessionStorage.setItem(key, JSON.stringify({ path: url.pathname, theme, time: Date.now() }));
+      } catch { /* Storage is optional. */ }
+      // Never keep a dark overlay or a disabled link on a cancelled navigation.
+      timer = setTimeout(reset, 400);
+      location.assign(url.href);
+    }, 290);
+  });
+  window.addEventListener('pagehide', reset);
+  window.addEventListener('pageshow', event => { if (event.persisted) reset(); });
 })();
