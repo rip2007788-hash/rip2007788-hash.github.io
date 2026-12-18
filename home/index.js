@@ -1,5 +1,5 @@
 const petalsRoot = document.getElementById('petals');
-const petalCount = window.matchMedia('(max-width: 600px)').matches ? 15 : 25;
+const petalCount = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : window.matchMedia('(max-width: 600px)').matches ? 10 : 18;
 
 for (let i = 0; i < petalCount; i++) {
   const petal = document.createElement('span');
@@ -13,63 +13,57 @@ for (let i = 0; i < petalCount; i++) {
   petalsRoot.appendChild(petal);
 }
 
-const toast = document.getElementById('toast');
-let toastTimer;
-document.querySelectorAll('[data-section]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const section = button.dataset.section === 'games' ? 'GAME PROFILES' : 'SOCIAL MEDIA';
-    toast.textContent = `${section} — раздел добавим следующим этапом`;
-    toast.classList.add('visible');
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toast.classList.remove('visible'), 2300);
-  });
-});
-
-
-// First-visit startup sequence. No page-transition animation is included.
 (() => {
   const screen = document.getElementById('boot-screen');
-  if (!screen) return;
-  let completed = false;
-  try { completed = localStorage.getItem('clum_boot_completed') === '1'; } catch (e) {}
-  if (completed) { screen.remove(); return; }
-
-  const status = document.getElementById('boot-status');
+  const menu = document.querySelector('.landing');
+  if (document.documentElement.classList.contains('boot-already-seen')) {
+    screen.remove();
+    return;
+  }
+  const short = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const skip = document.getElementById('boot-skip');
+  const text = document.getElementById('boot-status');
   const bar = document.getElementById('boot-progress-bar');
   const percent = document.getElementById('boot-percent');
-  const skip = document.getElementById('boot-skip');
   const stages = [
-    [8, 'INITIALIZING PERSONAL SPACE'],
-    [27, 'CHECKING SYSTEM INTEGRITY'],
-    [49, 'LOADING GAME MODULES'],
-    [73, 'ESTABLISHING CONNECTION'],
-    [91, 'STARTING INTERFACE'],
+    [0, 'INITIALIZING PERSONAL SPACE'],
+    [27, Clum.t('ПРОВЕРКА СИСТЕМЫ','CHECKING SYSTEM INTEGRITY')],
+    [49, Clum.t('ЗАГРУЗКА ИГР','LOADING GAME MODULES')],
+    [73, Clum.t('ПОДКЛЮЧЕНИЕ','ESTABLISHING CONNECTION')],
+    [91, Clum.t('ЗАПУСК ИНТЕРФЕЙСА','STARTING INTERFACE')],
     [100, 'WELCOME TO Cℓum.exe']
   ];
-  let progress = 0;
-  let stage = 0;
-  let interval;
-
-  function finish() {
-    if (interval) clearInterval(interval);
-    try { localStorage.setItem('clum_boot_completed', '1'); } catch (e) {}
-    bar.style.width = '100%';
-    percent.textContent = '100%';
-    status.textContent = 'WELCOME TO Cℓum.exe';
-    screen.classList.add('is-closing');
-    window.setTimeout(() => screen.remove(), 600);
+  let timer, done = false;
+  function show(n){
+    text.textContent = stages.filter(([min])=>n>=min).at(-1)[1];
+    bar.style.width = n+'%';
+    percent.textContent = String(n).padStart(2,'0')+'%';
   }
-
-  interval = window.setInterval(() => {
-    progress = Math.min(100, progress + 2 + Math.random() * 5);
-    while (stage < stages.length - 1 && progress >= stages[stage + 1][0]) stage++;
-    const value = Math.min(100, Math.round(progress));
-    bar.style.width = value + '%';
-    percent.textContent = String(value).padStart(2, '0') + '%';
-    status.textContent = stages[stage][1];
-    if (progress >= 100) window.setTimeout(finish, 260);
-  }, 65);
-
-  skip.addEventListener('click', finish);
+  function finish(){
+    if(done) return;
+    done=true;
+    clearTimeout(timer);
+    try { localStorage.setItem('clum_boot_completed','1'); } catch {}
+    show(100);
+    menu.inert=false;
+    screen.inert=true;
+    screen.classList.add('is-closing');
+    setTimeout(()=>screen.remove(),short?0:560);
+  }
+  menu.inert=true;
+  skip.focus({preventScroll:true});
+  skip.addEventListener('click',finish);
+  screen.addEventListener('keydown',e=>{
+    if(e.key==='Escape') finish();
+    if(e.key==='Tab'){e.preventDefault();skip.focus()}
+  });
+  const began=performance.now();
+  function tick(){
+    if(done)return;
+    const value=Math.min(100,Math.floor((performance.now()-began)/16));
+    show(value);
+    timer=setTimeout(value===100?finish:tick,value===100?210:55);
+  }
+  if(short) timer=setTimeout(finish,260);
+  else tick();
 })();
-

@@ -1,0 +1,84 @@
+{
+  "accountId": "1284063096",
+  "updatedAt": 1797622266,
+  "rank": 54,
+  "wins": 928,
+  "losses": 879,
+  "kills": 14791,
+  "deaths": 16525,
+  "assists": 27430,
+  "heroes": [
+    {
+      "hero": "Arc Warden",
+      "games": 105,
+      "wins": 62
+    },
+    {
+      "hero": "Anti-Mage",
+      "games": 53,
+      "wins": 26
+    },
+    {
+      "hero": "Phantom Lancer",
+      "games": 51,
+      "wins": 31
+    }
+  ],
+  "matches": [
+    {
+      "id": 9115963696,
+      "start": 1796298282,
+      "hero": "Skywrath Mage",
+      "won": true,
+      "score": [
+        7,
+        19,
+        32
+      ]
+    },
+    {
+      "id": 9115886603,
+      "start": 1796295875,
+      "hero": "Warlock",
+      "won": false,
+      "score": [
+        0,
+        9,
+        9
+      ]
+    },
+    {
+      "id": 9115040147,
+      "start": 1796247455,
+      "hero": "Crystal Maiden",
+      "won": true,
+      "score": [
+        8,
+        8,
+        22
+      ]
+    },
+    {
+      "id": 9114999453,
+      "start": 1796244526,
+      "hero": "Witch Doctor",
+      "won": false,
+      "score": [
+        3,
+        19,
+        18
+      ]
+    },
+    {
+      "id": 9114946714,
+      "start": 1796241326,
+      "hero": "Nyx Assassin",
+      "won": false,
+      "score": [
+        4,
+        13,
+        16
+      ]
+    }
+  ]
+}
